@@ -29,13 +29,22 @@ if ($('wa')) {
   $('cp').onclick = () => navigator.clipboard.writeText(u.href).then(() => $('cp').textContent = 'Link copied', () => prompt('Copy your link', u.href));
 }
 
-if ($('music')) $('music').onclick = () => {
-  const ac = new AudioContext(); let t = ac.currentTime;
-  const N = {C:523,D:587,E:659,F:698,G:784};
-  'E E E- E E E- E G C D E---'.split(' ').forEach(x => {
-    const len = .22 * x.length, o = ac.createOscillator(), g = ac.createGain();
-    o.type = 'triangle'; o.frequency.value = N[x[0]];
-    g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
-    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); t += len;
-  });
-};
+const song = $('song');
+if (song) {
+  const btn = $('music');
+  const events = ['pointerdown', 'keydown'];
+  const start = () => song.play().catch(() => {});
+  const first = e => { if (e.target !== btn) start(); };
+  song.onplay = () => { btn.textContent = 'Pause music'; events.forEach(v => removeEventListener(v, first)); };
+  song.onpause = () => btn.textContent = 'Play music';
+  events.forEach(v => addEventListener(v, first));
+  btn.onclick = () => song.paused ? start() : song.pause();
+  start(); // browsers may block this until the first tap
+}
+
+for (let i = 0; i < 30; i++) {
+  const f = document.createElement('span');
+  f.className = 'flake'; f.textContent = '❄';
+  f.style.cssText = `left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s`;
+  document.body.appendChild(f);
+}

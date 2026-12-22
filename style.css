@@ -1,11 +1,19 @@
 *{box-sizing:border-box;margin:0}
-body{font:500 18px/1.6 Nunito,system-ui,sans-serif;background:linear-gradient(#0c1f4a,#3b1456 55%,#8c1c2f) fixed;color:#fff;text-align:center;min-height:100vh;padding:16px}
+body{font:500 18px/1.6 Nunito,system-ui,sans-serif;background:linear-gradient(#0a1238,#14215c) fixed;overflow-x:hidden;color:#fff;text-align:center;min-height:100vh;padding:16px}
 main{max-width:460px;margin:auto}
-h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.1}
-h1{font-size:2.5rem;color:#ffd45c;overflow-wrap:anywhere}
-h2{font-size:clamp(3rem,15vw,4.6rem);text-shadow:0 4px 0 #b3122f}
+h1,h2{font-family:'Lobster Two',cursive;line-height:1.1}
+h1{font-size:2.5rem;color:#ffd166;overflow-wrap:anywhere}
+h2{font-size:clamp(3rem,15vw,4.6rem);text-shadow:0 4px 0 #d7263d}
 .scene{font-size:5rem}
 input,button,.btn{display:block;width:100%;font:800 1.05rem Nunito,sans-serif;padding:14px;border-radius:12px;border:0;margin-top:12px}
-button,.btn{background:#b3122f;color:#fff;cursor:pointer;text-decoration:none}
+button,.btn{background:#d7263d;color:#fff;cursor:pointer;text-decoration:none}
 #wa{background:#128c4a}#fb{background:#1877f2}
 .ad{margin:24px 0;display:flex;justify-content:center;overflow:hidden}
+.tree{display:flex;flex-direction:column;align-items:center;margin:20px 0}
+.star{color:#ffd166;font-size:40px;line-height:1;filter:drop-shadow(0 0 12px #ffd166)}
+.tier{width:var(--w);height:58px;margin-top:-14px;clip-path:polygon(50% 0,100% 100%,0 100%);background:radial-gradient(circle,#ffd166 3px,transparent 4px) 0 0/34px 26px,#127a4b}
+.trunk{width:28px;height:26px;background:#7a4a2a}
+.ghost{background:transparent;border:2px solid #fff}
+.flake{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite;opacity:.7}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
