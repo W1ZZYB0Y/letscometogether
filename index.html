@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Christmas greeting for you</title>
+<meta property="og:title" content="You have a Christmas greeting 🎄">
+<meta property="og:description" content="Open it, then send your own with your name.">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#14215c;--deep:#0a1238;--gold:#ffd166;--berry:#d7263d;--snow:#f6f9ff}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:linear-gradient(var(--deep),var(--sky));color:var(--snow);font:500 18px/1.6 Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:520px;margin:auto;padding:28px 20px 48px;position:relative}
+.from,h1{font-family:'Lobster Two',Georgia,cursive}
+.from{font-size:clamp(2rem,9vw,3rem);color:var(--gold);overflow-wrap:anywhere;line-height:1.15}
+h1{font-size:clamp(3rem,15vw,5rem);line-height:1;margin:8px 0 4px;text-shadow:0 4px 0 var(--berry)}
+.tree{display:flex;flex-direction:column;align-items:center;margin:20px 0}
+.star{color:var(--gold);font-size:40px;line-height:1;filter:drop-shadow(0 0 12px var(--gold))}
+.tier{width:var(--w);height:58px;margin-top:-14px;clip-path:polygon(50% 0,100% 100%,0 100%);background:radial-gradient(circle,var(--gold) 3px,transparent 4px) 0 0/34px 26px,#127a4b}
+.trunk{width:28px;height:26px;background:#7a4a2a}
+#count{font-weight:800;color:var(--gold);margin:8px 0}
+form{margin-top:28px;display:grid;gap:10px}
+input,button,a.btn{font:800 1rem Nunito,system-ui,sans-serif;padding:14px;border-radius:12px;border:0;width:100%}
+input{text-align:center;background:var(--snow);color:var(--deep)}
+button,a.btn{background:var(--berry);color:#fff;cursor:pointer;text-decoration:none;display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#wa{background:#14763f}#fb{background:#1877f2}
+.ghost{background:transparent;border:2px solid var(--snow)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.flake{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite;opacity:.7}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <p class="from" id="from">Someone special</p>
+  <p id="wishes">is wishing you a</p>
+  <h1 id="title">Merry Christmas</h1>
+  <p id="count"></p>
+  <div class="tree" aria-hidden="true">
+    <div class="star">★</div>
+    <div class="tier" style="--w:100px"></div>
+    <div class="tier" style="--w:160px"></div>
+    <div class="tier" style="--w:220px"></div>
+    <div class="trunk"></div>
+  </div>
+  <p id="msg"></p>
+
+  <form id="form">
+    <label for="name">Now send your own greeting</label>
+    <input id="name" maxlength="40" placeholder="Type your name" autocomplete="name" required>
+    <button>Create my greeting</button>
+  </form>
+
+  <div id="share" hidden style="margin-top:14px;display:grid;gap:10px">
+    <div class="row">
+      <a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" id="fb" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <button type="button" id="copy" class="ghost">Copy link</button>
+  </div>
+  <button type="button" id="music" class="ghost" style="margin-top:14px">Play Jingle Bells</button>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const clean = s => (s || '').replace(/[<>]/g, '').trim().slice(0, 40);
+
+function show(name) {
+  $('from').textContent = name || 'Someone special';   // textContent: no XSS
+  document.title = name ? name + ' sent you a greeting' : 'A Christmas greeting for you';
+  if (!name) return;
+  const url = location.origin + location.pathname + '?n=' + encodeURIComponent(name);
+  const text = name + ' sent you a greeting 🎄 Open it: ' + url;
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  $('fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(url); $('copy').textContent = 'Link copied'; }
+    catch { prompt('Copy this link:', url); }
+  };
+}
+
+const visitorName = clean(new URLSearchParams(location.search).get('n'));
+show(visitorName);
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const name = clean($('name').value);
+  if (!name) return;
+  history.replaceState(null, '', '?n=' + encodeURIComponent(name));
+  show(name);
+  $('share').hidden = false;
+  $('share').scrollIntoView({behavior: 'smooth', block: 'center'});
+};
+
+// Season + countdown
+function tick() {
+  const now = new Date(), m = now.getMonth(), d = now.getDate();
+  const newYear = (m === 11 && d > 26) || m === 0;
+  $('title').textContent = newYear ? 'Happy New Year' : 'Merry Christmas';
+  $('msg').textContent = newYear
+    ? 'May the new year bring you good health, open doors and plenty of reasons to smile.'
+    : 'May your home be full of joy, good food and the people you love, today and into the new year.';
+  const target = new Date(now.getFullYear() + (newYear && m === 11 ? 1 : 0), newYear ? 0 : 11, newYear ? 1 : 25);
+  let s = Math.floor((target - now) / 1000);
+  if (s <= 0) { $('count').textContent = 'The celebration is here! 🎉'; return; }
+  const days = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, min = Math.floor(s / 60) % 60;
+  $('count').textContent = `${days}d ${h}h ${min}m ${s % 60}s to go`;
+}
+tick(); setInterval(tick, 1000);
+
+// Snow
+for (let i = 0; i < 30; i++) {
+  const f = document.createElement('span');
+  f.className = 'flake'; f.textContent = '❄';
+  f.style.cssText = `left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s`;
+  document.body.appendChild(f);
+}
+
+// Jingle Bells (public-domain melody), generated in the browser
+let audio;
+$('music').onclick = () => {
+  if (audio) { audio.close(); audio = null; $('music').textContent = 'Play Jingle Bells'; return; }
+  audio = new (window.AudioContext || window.webkitAudioContext)();
+  const C=262, D=294, E=330, F=349, G=392;
+  const notes = [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],
+    [F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+  let t = audio.currentTime;
+  for (const [freq, len] of notes) {
+    const o = audio.createOscillator(), g = audio.createGain(), dur = len * .25;
+    o.type = 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur);
+    t += dur;
+  }
+  $('music').textContent = 'Stop music';
+};
+</script>
+</body>
+</html>
