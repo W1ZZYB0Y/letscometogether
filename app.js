@@ -22,7 +22,7 @@ if ($('wa')) {
   if (!name) location.replace('create.html');
   const u = new URL('./', location.href);
   u.searchParams.set('n', name);
-  const text = name + ' sent you a Christmas surprise 🎄 Open it: ';
+  const text = name + ' wishes you a Merry Christmas! 🎄 May this season bring joy, peace and good health to you and your beautiful family. 🎁: ';
   $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text + u.href);
   $('fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u.href);
   $('view').href = u.href;
