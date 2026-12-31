@@ -4,12 +4,14 @@ const name = clean(new URLSearchParams(location.search).get('n'));
 if ($('from') && name) $('from').textContent = name;
 
 if ($('title')) {
-  const now = new Date(), m = now.getMonth(), d = now.getDate();
-  if ((m === 11 && d > 26) || (m === 0 && d < 8)) $('title').textContent = 'Happy New Year';
-  else {
-    const days = Math.ceil((new Date(now.getFullYear(), 11, 25) - now) / 864e5);
-    $('count').textContent = days > 0 ? days + (days === 1 ? ' day' : ' days') + ' to Christmas' : 'It’s Christmas time! 🎉';
-  }
+  const target = new Date(2027, 0, 1);
+  const tick = () => {
+    const s = Math.floor((target - new Date()) / 1000);
+    $('count').textContent = s > 0
+      ? `${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s to 2027`
+      : 'Welcome to 2027! 🎉';
+  };
+  tick(); setInterval(tick, 1000);
 }
 
 if ($('form')) $('form').onsubmit = e => {
@@ -22,7 +24,7 @@ if ($('wa')) {
   if (!name) location.replace('create.html');
   const u = new URL('./', location.href);
   u.searchParams.set('n', name);
-  const text = name + ' wishes you a Merry Christmas! 🎄 May this season bring joy, peace and good health to you and your beautiful family. 🎁: ';
+  const text = name + ' sent you a New Year surprise 🎆 Open it: ';
   $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text + u.href);
   $('fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u.href);
   $('view').href = u.href;
@@ -44,7 +46,7 @@ if (song) {
 
 for (let i = 0; i < 30; i++) {
   const f = document.createElement('span');
-  f.className = 'flake'; f.textContent = '❄';
+  f.className = 'flake'; f.textContent = ['✨','🎉','⭐'][i % 3];
   f.style.cssText = `left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s`;
   document.body.appendChild(f);
 }

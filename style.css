@@ -17,3 +17,4 @@ button,.btn{background:#d7263d;color:#fff;cursor:pointer;text-decoration:none}
 .flake{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite;opacity:.7}
 @keyframes fall{to{transform:translate(30px,110vh)}}
 @media(prefers-reduced-motion:reduce){.flake{display:none}}
+.fw{font-size:4.5rem;margin:16px 0}.fw span{display:inline-block;animation:pop 1.6s ease-in-out infinite}.fw span:nth-child(2){animation-delay:.5s}@keyframes pop{50%{transform:scale(1.25) translateY(-8px)}}
