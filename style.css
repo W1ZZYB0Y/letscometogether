@@ -1,20 +1,72 @@
-*{box-sizing:border-box;margin:0}
-body{font:500 18px/1.6 Nunito,system-ui,sans-serif;background:linear-gradient(#0a1238,#14215c) fixed;overflow-x:hidden;color:#fff;text-align:center;min-height:100vh;padding:16px}
-main{max-width:460px;margin:auto}
-h1,h2{font-family:'Lobster Two',cursive;line-height:1.1}
-h1{font-size:2.5rem;color:#ffd166;overflow-wrap:anywhere}
-h2{font-size:clamp(3rem,15vw,4.6rem);text-shadow:0 4px 0 #d7263d}
-.scene{font-size:5rem}
-input,button,.btn{display:block;width:100%;font:800 1.05rem Nunito,sans-serif;padding:14px;border-radius:12px;border:0;margin-top:12px}
-button,.btn{background:#d7263d;color:#fff;cursor:pointer;text-decoration:none}
-#wa{background:#128c4a}#fb{background:#1877f2}
-.ad{margin:24px 0;display:flex;justify-content:center;overflow:hidden}
-.tree{display:flex;flex-direction:column;align-items:center;margin:20px 0}
-.star{color:#ffd166;font-size:40px;line-height:1;filter:drop-shadow(0 0 12px #ffd166)}
-.tier{width:var(--w);height:58px;margin-top:-14px;clip-path:polygon(50% 0,100% 100%,0 100%);background:radial-gradient(circle,#ffd166 3px,transparent 4px) 0 0/34px 26px,#127a4b}
-.trunk{width:28px;height:26px;background:#7a4a2a}
-.ghost{background:transparent;border:2px solid #fff}
-.flake{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite;opacity:.7}
-@keyframes fall{to{transform:translate(30px,110vh)}}
-@media(prefers-reduced-motion:reduce){.flake{display:none}}
-.fw{font-size:4.5rem;margin:16px 0}.fw span{display:inline-block;animation:pop 1.6s ease-in-out infinite}.fw span:nth-child(2){animation-delay:.5s}@keyframes pop{50%{transform:scale(1.25) translateY(-8px)}}
+@import url('https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Nunito:wght@500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --gold: #ffd778;
+  --cream: #fff8e9;
+  --muted: #d7d1c7;
+  --panel: rgba(16, 22, 48, .82);
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  min-height: 100vh; margin: 0; padding: 28px 16px;
+  display: grid; place-items: center; overflow-x: hidden;
+  color: var(--cream); font: 600 17px/1.65 "Nunito", system-ui, sans-serif;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(100, 69, 145, .55), transparent 55%),
+    radial-gradient(ellipse at 10% 90%, rgba(25, 91, 120, .35), transparent 45%),
+    linear-gradient(145deg, #090e22, #171331 55%, #071a2a);
+}
+body::before, body::after {
+  content: "✦  ·  ✧       ·      ✦      ·   ✧"; position: fixed; z-index: -1;
+  color: rgba(255, 225, 153, .3); letter-spacing: 1.5rem; font-size: 24px;
+  pointer-events: none;
+}
+body::before { top: 8%; left: 2%; transform: rotate(-18deg); }
+body::after { bottom: 8%; right: 1%; transform: rotate(12deg); }
+main {
+  width: min(100%, 650px); padding: clamp(28px, 6vw, 58px) clamp(20px, 6vw, 56px);
+  border: 1px solid rgba(255, 215, 120, .35); border-radius: 28px;
+  background: var(--panel); box-shadow: 0 24px 90px rgba(0,0,0,.4);
+  backdrop-filter: blur(12px);
+}
+h1, h2 { margin: 0 0 8px; color: var(--gold); font-family: "Lobster Two", Georgia, serif; font-weight: 700; line-height: 1.12; }
+h1 { font-size: clamp(2.5rem, 9vw, 4.7rem); }
+h2 { font-size: clamp(2.2rem, 8vw, 4rem); }
+p { margin: 12px 0; }
+.intro { color: var(--muted); font-size: 1.05rem; }
+#count { min-height: 1.5em; color: var(--gold); font-weight: 800; }
+.fw { display: flex; justify-content: center; gap: clamp(14px, 5vw, 34px); margin: 22px 0; font-size: clamp(2.5rem, 10vw, 4.2rem); }
+.fw span { display: inline-block; animation: float 2.8s ease-in-out infinite; }
+.fw span:nth-child(2) { animation-delay: .4s; }
+.fw span:nth-child(3) { animation-delay: .8s; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 25px; }
+button, .btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  padding: 11px 20px; border: 0; border-radius: 999px; cursor: pointer;
+  color: #21182a; background: linear-gradient(135deg, #ffe7a4, #eebc58);
+  font: 800 15px "Nunito", sans-serif; text-decoration: none;
+  box-shadow: 0 7px 22px rgba(238,188,88,.18); transition: transform .18s ease, filter .18s ease;
+}
+button:hover, .btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+button:focus-visible, .btn:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+button.ghost { color: var(--cream); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); box-shadow: none; }
+form { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+input {
+  flex: 1 1 210px; min-width: 0; min-height: 48px; padding: 10px 16px;
+  color: #201b2a; background: #fff; border: 1px solid #ddd; border-radius: 999px;
+  font: 700 16px "Nunito", sans-serif;
+}
+.hint { color: var(--muted); font-size: .9rem; margin-top: 18px; }
+@media (max-width: 480px) {
+  body { padding: 16px 12px; }
+  main { border-radius: 22px; }
+  form { flex-direction: column; }
+  form button, form input { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

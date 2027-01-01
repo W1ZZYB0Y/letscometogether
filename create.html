@@ -1,20 +1,29 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Create your greeting</title><meta property="og:title" content="You have a New Year surprise 🎁"><meta property="og:description" content="Open it, then send your own.">
-<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><main>
-
-<h2>Your turn</h2><p>Type your name to make your own greeting.</p>
-<form id="form"><input id="name" maxlength="40" placeholder="Your name" aria-label="Your name" required><button>Create my greeting</button></form>
-<div class="ad"><script>
-  atOptions = {
-    'key' : '7eeb6b3e83f7a3fb18365135acb5a77f',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/7eeb6b3e83f7a3fb18365135acb5a77f"></script></div>
-</main><script src="app.js"></script>
-
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152d">
+  <title>Create your greeting</title>
+  <meta name="description" content="Create a personal New Year greeting to share with someone special.">
+  <meta property="og:title" content="Send a New Year surprise 🎁">
+  <meta property="og:description" content="Create your own greeting in seconds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="intro">Pass the good wishes along</p>
+    <h2>Your turn</h2>
+    <p>Type your name to make your own greeting.</p>
+    <form id="form">
+      <input id="name" name="name" type="text" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+      <button type="submit">Create my greeting</button>
+    </form>
+    <p class="hint">Your name will appear on the greeting link you can share.</p>
+    <div class="actions"><a class="btn" href="index.html">Back to greeting</a></div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
